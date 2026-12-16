@@ -154,6 +154,11 @@ export type Product = {
   icon: IconDefinition;
   heroImage: HeroImage;
   enquiry: EnquiryValue;
+  /** Product brand and live links, when the product has its own website. */
+  brand?: string;
+  links?: { website: string; trial?: string; trialLabel?: string; login?: string };
+  /** Short trust points shown under the hero buttons. */
+  highlights?: string[];
   summary: string;
   audience: string[];
   problem: { title: string; points: string[] };
@@ -169,56 +174,68 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    // Content verified against the live product site https://fithubke.co.ke (Dec 2026).
     slug: "gym-management-system",
     name: "Gym Management System",
-    shortName: "Gym Management",
+    shortName: "FithubKE",
     icon: faDumbbell,
     heroImage: heroImages.gym,
     enquiry: "gym-demo",
+    brand: "FithubKE",
+    links: {
+      website: "https://fithubke.co.ke/welcome",
+      trial: "https://fithubke.co.ke/register-gym",
+      trialLabel: "Start 30-day free trial",
+      login: "https://fithubke.co.ke/login",
+    },
+    highlights: ["30 days free", "No credit card required", "No contracts, cancel anytime"],
     summary:
-      "Manage members, memberships, renewals and payments in one place, so you always know who is active, who owes and how the gym is performing.",
-    audience: ["Gyms & fitness centres", "Fitness studios", "Sports clubs", "Hotel & estate gyms"],
+      "FithubKE is gym management software built for Kenyan gyms: members, payments and attendance in one place, with M-Pesa built in.",
+    audience: ["Gyms & fitness centres", "Gyms with more than one branch", "Fitness studios & training clubs", "Gym owners, admins and trainers"],
     problem: {
-      title: "Running a gym on notebooks and spreadsheets costs you money",
+      title: "You got into this to coach, not to chase M-Pesa statements",
       points: [
-        "Expired memberships go unnoticed and members keep training without paying.",
-        "Payment records are scattered between books, phones and receipts.",
-        "It is hard to see how many members are active or which plans sell best.",
-        "Following up on renewals takes hours of manual calls and messages.",
+        "Payments arrive by M-Pesa, cash and bank, and matching them to members takes hours.",
+        "Expired memberships go unnoticed and renewals depend on manual follow-up.",
+        "Programs and check-ins are scattered across WhatsApp groups.",
+        "It is hard to see attendance, revenue and retention across the gym, let alone across branches.",
       ],
     },
-    // VERIFY: confirm every feature below matches the shipped product before publishing.
     features: [
-      { icon: faIdCard, title: "Member registration", description: "Capture member details, photos and emergency contacts in a clean member profile." },
-      { icon: faCalendarCheck, title: "Membership plans", description: "Set up daily, monthly or custom plans and track start and expiry dates automatically." },
-      { icon: faBell, title: "Renewal reminders", description: "See who is due or overdue at a glance so you can follow up before revenue is lost." },
-      { icon: faReceipt, title: "Payment records", description: "Record payments and balances per member and keep a clear payment history." },
-      { icon: faClipboardCheck, title: "Attendance check-in", description: "Log member visits to understand usage and spot members who have stopped coming." },
-      { icon: faChartLine, title: "Reports", description: "Track active members, income and plan performance with simple reports." },
+      { icon: faMoneyBillWave, title: "M-Pesa payments", description: "Members pay by M-Pesa, Airtel Money or card, and you see every payment in one place." },
+      { icon: faUserShield, title: "Member approvals", description: "Members join only with your gym's invite code, and you approve every sign-up." },
+      { icon: faClipboardCheck, title: "Attendance tracking", description: "Track check-ins and attendance for every member." },
+      { icon: faBell, title: "Renewals & billing", description: "Plans, renewals and overdue alerts run themselves." },
+      { icon: faChartLine, title: "Revenue reports", description: "Attendance, revenue and retention in clear charts you can act on." },
+      { icon: faIdCard, title: "Role-based access", description: "Admins, trainers and members each see only what they need." },
+      { icon: faBuilding, title: "Multiple branches", description: "Run every location from one dashboard, with your own logo and branding." },
+      { icon: faMobileScreen, title: "Member app", description: "Workouts, progress charts, streaks, badges and a digital membership card. Installs on any phone's home screen." },
+      { icon: faComments, title: "Programs & messaging", description: "Build workout plans, send them to members and chat with them in the app. AI workout plans are built from each member's progress." },
     ],
     screenshots: [
       // Real product screenshot. Admin name blurred; use sample data only for any new screenshots.
-      { src: "/screenshots/gym/dashboard.png", caption: "Dashboard: active members, check-ins, revenue and attendance trends" },
+      { src: "/screenshots/gym/dashboard.png", caption: "FithubKE dashboard: active members, check-ins, revenue and attendance trends" },
     ],
     demoVideoUrl: "",
-    // VERIFY
     requirements: [
-      "A computer, laptop or tablet with an up-to-date web browser",
-      "A stable internet connection",
-      "Optional: receipt printer and webcam for member photos",
+      "Any computer, tablet or phone with an up-to-date web browser",
+      "An internet connection",
+      "Members add the app to their phone's home screen, so no app store download is needed",
     ],
     support: [
-      "Setup, configuration and import of your existing member list",
-      "On-site or remote training for your front-desk staff",
-      "Phone and WhatsApp support during business hours",
-      "Ongoing updates and data backups",
+      "Set up in minutes: register your gym, then add your logo, plans and branches",
+      "Free 30-day trial with no credit card, no contracts, cancel anytime",
+      "Local support by phone, WhatsApp and email",
+      "Live chat Monday to Friday, 9:00 AM – 6:00 PM EAT",
     ],
     faqs: [
-      { q: "Can I import my existing members?", a: "Yes. Share your current list (Excel or written records) and we will help you set it up during onboarding." },
-      { q: "Do I need to buy new computers?", a: "Usually not. Any modern computer or tablet with a web browser and internet connection is enough. We will confirm during the demo." },
-      { q: "How long does setup take?", a: "Most gyms are up and running within a few days, depending on the number of members to import and staff to train." },
-      { q: "Is my members' data safe?", a: "Access is password-protected per staff account and data is backed up. Your data belongs to you and is never shared." },
-      { q: "How much does it cost?", a: "Pricing depends on the size of your gym and the setup you need. Book a demo and we will send a clear quote." },
+      { q: "Do I need a card to start?", a: "No. You get 30 days free with no credit card required." },
+      { q: "What payment methods can my members use?", a: "M-Pesa, Airtel Money or card. Every payment shows up in one place." },
+      { q: "Can anyone join my gym?", a: "No. Members join only with your gym's invite code, and you approve every sign-up." },
+      { q: "Am I locked into a contract?", a: "No. There are no contracts and you can cancel anytime." },
+      { q: "Do my members need to download an app?", a: "No app store download is needed. Members add FithubKE to their phone's home screen and use it like an app." },
+      { q: "Can I manage more than one branch?", a: "Yes. All your locations run from one account and one dashboard, with your branding." },
+      { q: "How much does it cost?", a: "FithubKE is in an invite-only pilot and plans will be published when it ends. Book a demo or request early access and we will talk you through it." },
     ],
   },
   {

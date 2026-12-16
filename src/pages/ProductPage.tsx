@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faCheck } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faArrowUpRightFromSquare, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/site/PageHero";
@@ -34,7 +34,7 @@ const ProductPage = () => {
           { label: "Software", to: "/software" },
           { label: product.name },
         ]}
-        eyebrow="Software solution"
+        eyebrow={product.brand ? `${product.brand} · Software solution` : "Software solution"}
         title={product.name}
         description={product.summary}
         actions={
@@ -44,17 +44,58 @@ const ProductPage = () => {
                 {demoLabel}
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outlineLight">
-              <a
-                href={whatsappLink(`Hello Debsploit, I'm interested in the ${product.name}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { product: product.slug })}
-              >
-                <FontAwesomeIcon icon={faWhatsapp} />
-                Ask on WhatsApp
-              </a>
-            </Button>
+            {product.links?.trial ? (
+              <Button asChild size="lg" variant="outlineLight">
+                <a
+                  href={product.links.trial}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("trial_click", { product: product.slug })}
+                >
+                  {product.links.trialLabel ?? "Start free trial"}
+                  <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                </a>
+              </Button>
+            ) : (
+              <Button asChild size="lg" variant="outlineLight">
+                <a
+                  href={whatsappLink(`Hello Debsploit, I'm interested in the ${product.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("whatsapp_click", { product: product.slug })}
+                >
+                  <FontAwesomeIcon icon={faWhatsapp} />
+                  Ask on WhatsApp
+                </a>
+              </Button>
+            )}
+            {(product.highlights || product.links) && (
+              <div className="w-full space-y-2 pt-3 text-sm text-white/70">
+                {product.highlights && <p>{product.highlights.join(" · ")}</p>}
+                {product.links && (
+                  <p>
+                    <a
+                      href={product.links.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => track("product_site_click", { product: product.slug })}
+                      className="font-medium text-white underline underline-offset-4 hover:text-accent"
+                    >
+                      Visit {product.links.website.replace(/^https?:\/\//, "").replace(/\/.*$/, "")}
+                    </a>
+                    {product.links.login && (
+                      <>
+                        {" "}
+                        · Already a customer?{" "}
+                        <a href={product.links.login} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-accent">
+                          Log in
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
+            )}
           </>
         }
         aside={

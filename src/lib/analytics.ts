@@ -38,7 +38,9 @@ export type ConversionEvent =
   | "email_click"
   | "demo_cta_click"
   | "quote_cta_click"
-  | "enquiry_submit";
+  | "enquiry_submit"
+  | "trial_click"
+  | "product_site_click";
 
 export function track(event: ConversionEvent, params: Record<string, string> = {}) {
   window.gtag?.("event", event, params);
