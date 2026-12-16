@@ -1,23 +1,30 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+  usePageMeta("Page not found");
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+    <section className="section">
+      <div className="container flex flex-col items-center py-10 text-center">
+        <p className="eyebrow">Error 404</p>
+        <h1 className="mt-2 text-4xl text-navy">We couldn't find that page</h1>
+        <p className="mt-3 max-w-md text-muted-foreground">The page may have moved. Try one of the links below.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button asChild>
+            <Link to="/">
+              <FontAwesomeIcon icon={faArrowLeft} />
+              Back to home
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/contact">Contact us</Link>
+          </Button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
