@@ -57,9 +57,9 @@ export const company = {
   tagline: "Practical Software & IT Solutions for Growing Businesses.",
   description:
     "Debsploit Solutions builds management software for gyms and tailoring businesses, and installs and supports CCTV, networking/Wi-Fi and IT systems for businesses and institutions.",
-  phone: "+254 746 838 304",
-  phoneHref: "tel:+254746838304",
-  whatsapp: "254746838304", // international format, digits only
+  phone: "+254 727 142 140", // calls
+  phoneHref: "tel:+254727142140",
+  whatsapp: "254746838304", // WhatsApp only (calls use `phone`); international format, digits only
   email: "info@debsploitsolutions.com",
   privacyEmail: "info@debsploitsolutions.com", // VERIFY: dedicated data-protection contact if available
   location: "Nairobi, Kenya", // VERIFY: add a physical address only if clients can visit
